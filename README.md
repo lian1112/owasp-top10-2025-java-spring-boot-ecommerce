@@ -15,9 +15,9 @@ A production-ready Spring Boot e-commerce application demonstrating **all OWASP 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Java 21+
+- Java 17+
 - Node.js 18+
-- Maven 3.8+
+- Maven 3.8+ (or use included wrapper)
 
 ### Run Backend
 ```bash
@@ -35,10 +35,10 @@ npm run dev
 ### Access Points
 | URL | Description |
 |-----|-------------|
-| http://localhost:8080/admin | Admin Panel (Thymeleaf) |
-| http://localhost:5173 | React Client |
+| http://localhost:8080/admin/dashboard | Admin Panel (Thymeleaf) |
+| http://localhost:5173 | React Customer App |
 | http://localhost:8080/swagger-ui.html | API Documentation |
-| http://localhost:8080/h2-console | Database Console |
+| http://localhost:8080/h2-console | Database Console (username: sa, no password) |
 
 ### Demo Credentials
 | Role | Email | Password |
@@ -66,24 +66,40 @@ npm run dev
 
 ```
 owasp-ecommerce/
-├── backend/                    # Spring Boot application
+├── backend/                    # Spring Boot 3.2 application
 │   ├── src/main/java/com/owasp/ecommerce/
-│   │   ├── config/            # Security, CORS configuration
-│   │   ├── controller/api/    # REST API endpoints
-│   │   ├── controller/admin/  # Thymeleaf admin controllers
+│   │   ├── config/            # Security, CORS, Data initialization
+│   │   ├── controller/
+│   │   │   ├── api/           # REST API endpoints
+│   │   │   └── admin/         # Thymeleaf admin controllers
+│   │   ├── dto/               # Data Transfer Objects
+│   │   ├── exception/         # Global exception handling
 │   │   ├── model/             # JPA entities
+│   │   ├── repository/        # Spring Data repositories
+│   │   ├── security/          # JWT, authentication
 │   │   ├── service/           # Business logic
-│   │   └── owasp/             # Vulnerable & secure demos
+│   │   └── owasp/             # OWASP demo endpoints
+│   │       ├── vulnerable/    # ⚠️ Vulnerable implementations
+│   │       └── secure/        # ✅ Secure implementations
 │   └── src/main/resources/
-│       └── templates/         # Thymeleaf templates
+│       ├── templates/         # Thymeleaf templates
+│       └── application.yml    # Configuration
 ├── frontend/                   # React + Vite application
 │   └── src/
-│       ├── components/        # Reusable components
-│       ├── pages/             # Route pages
-│       ├── context/           # Auth, Cart context
-│       └── services/          # API client
-└── docs/                       # Documentation
+│       ├── components/        # Navbar, ProductCard, etc.
+│       ├── pages/             # Home, Cart, Checkout, Orders
+│       ├── context/           # AuthContext, CartContext
+│       └── services/          # API client (axios)
+└── docs/
+    ├── OWASP_TUTORIAL.md      # Comprehensive OWASP tutorial
+    └── owasp/                  # Additional OWASP documentation
 ```
+
+## 📚 Tutorial
+
+For a **comprehensive tutorial** explaining each OWASP vulnerability with attack scenarios, vulnerable vs. secure code comparisons, and mitigation strategies, see:
+
+👉 **[OWASP Top 10 2025 Tutorial](docs/OWASP_TUTORIAL.md)**
 
 ## 🔐 Security Features Demonstrated
 
