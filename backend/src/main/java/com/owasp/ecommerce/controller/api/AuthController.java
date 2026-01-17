@@ -1,0 +1,48 @@
+package com.owasp.ecommerce.controller.api;
+
+import com.owasp.ecommerce.dto.ApiResponse;
+import com.owasp.ecommerce.dto.AuthDto.*;
+import com.owasp.ecommerce.model.User;
+import com.owasp.ecommerce.service.AuthService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/auth")
+@RequiredArgsConstructor
+@Tag(name = "Authentication", description = "User authentication endpoints")
+public class AuthController {
+
+    private final AuthService authService;
+
+    @PostMapping("/register")
+    @Operation(summary = "Register new user", description = "Creates a new customer account")
+    public ResponseEntity<ApiResponse<AuthResponse>> register(
+            @Valid @RequestBody RegisterRequest request) {
+        AuthResponse response = authService.register(request);
+        return ResponseEntity.ok(ApiResponse.success("Registration successful", response));
+    }
+
+    @PostMapping("/login")
+    @Operation(summary = "User login", description = "Authenticates user and returns JWT token")
+    public ResponseEntity<ApiResponse<AuthResponse>> login(
+            @Valid @RequestBody LoginRequest request,
+            HttpServletRequest httpRequest) {
+        AuthResponse response = authService.login(request, httpRequest);
+        return ResponseEntity.ok(ApiResponse.success("Login successful", response));
+    }
+
+    @GetMapping("/profile")
+    @Operation(summary = "Get current user profile", description = "Returns the authenticated user's profile")
+    public ResponseEntity<ApiResponse<UserProfileResponse>> getProfile(
+            @AuthenticationPrincipal User user) {
+        UserProfileResponse response = authService.getCurrentUser(user);
+        return ResponseEntity.ok(ApiResponse.success(response));
+    }
+}

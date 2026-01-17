@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: owasp-ecommerce
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:h2:mem:owaspdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password: 
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+  
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  
+  # Thymeleaf Configuration
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+    mode: HTML
+    encoding: UTF-8
+
+  # Security
+  security:
+    user:
+      name: admin
+      password: admin
+
+# Server Configuration
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-exception: false
+
+# JWT Configuration
+jwt:
+  secret: owasp-demo-secret-key-must-be-at-least-256-bits-long-for-hs256
+  expiration: 86400000 # 24 hours
+
+# OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+# Actuator - Secure Configuration (OWASP A02)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+# OWASP Demo Mode
+owasp:
+  demo:
+    vulnerable-endpoints-enabled: true # Set to false in production!
+
+# Logging
+logging:
+  level:
+    com.owasp.ecommerce: DEBUG
+    org.springframework.security: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
